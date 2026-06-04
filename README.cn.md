@@ -1,4 +1,4 @@
-# tModBase
+# tModBase v2
 
 tModBase 是一个面向 tRNA 修饰研究的 Web 数据库与分析平台。项目整合了人工整理的 tRNA 修饰数据集、参考 tRNA 注释、修饰酶、基于 MODOMICS 的修饰位点信息、疾病与变异关联、表达谱、tsRNA 相关记录以及文献证据。平台同时提供交互式数据库页面和基于数据库证据的 AI 助手，用于以自然语言探索 tRNA 修饰相关数据。
 
@@ -37,31 +37,22 @@ tModBase/
 
 - `backend/app/main.py`
   FastAPI 应用入口。该文件挂载 `/api/v1` 下的 REST API、`/graphql` 下的 GraphQL 端点、`/chat/api` 下的 AI 助手端点，并在应用生命周期内初始化 Redis。
-
 - `backend/app/api/`
   REST 路由目录，覆盖数据集、tRNA 条目、修饰、酶、文献、热图、疾病、变异、tsRNA 记录、表达数据、上传和流程相关接口。
-
 - `backend/app/api/v1/api.py`
   聚合 REST 路由，并统一暴露在 `/api/v1` 前缀下。
-
 - `backend/app/graphql/`
   GraphQL schema、上下文、dataloader、resolver 和响应类型。多数数据库页面通过这一层执行 GraphQL 查询。
-
 - `backend/app/models/`
   SQLAlchemy ORM 模型目录，对应 tModBase 数据库表，包括数据集、tRNA 实体、修饰条目、酶、MODOMICS 记录、文献、参考 tRNA、疾病记录、变异、表达谱、RMP 和 tsRNA 表。
-
 - `backend/app/services/`
   领域服务层，包含 REST 和 GraphQL 共同使用的查询、分页、缓存、数据转换、热图、表达数据和跨表组装逻辑。
-
 - `backend/app/agent/`
   基于数据库证据的 AI 助手后端。该模块负责会话管理、模型配置、检索规划、MySQL 证据抽取、RAG 查询、PubMed 访问、基于 BLAST 的序列搜索以及最终回答生成。
-
 - `backend/app/core/`
   数据库连接、Redis、常量、错误处理和统一 REST 响应等共享基础设施。
-
 - `backend/app/loaders/`
   GraphQL dataloader，用于批量处理重复的嵌套查询。
-
 - `backend/www/`
   后端分析和可视化流程使用的参考资源。
 
@@ -73,31 +64,22 @@ tModBase/
 
 - `frontend/src/main.ts`
   Vue 应用入口。
-
 - `frontend/src/App.vue`
   根组件。
-
 - `frontend/src/router/index.ts`
   前端路由定义，覆盖首页、数据集、tRNA、修饰、酶、比较、疾病、变异、tsRNA、动态数据、下载、教程、关于页面和 AI 助手页面。
-
 - `frontend/src/views/`
   页面级 Vue 组件目录，主要模块包括数据集浏览、数据集详情、tRNA 视图、修饰视图、酶视图、动态数据、比较、下载、教程和 AI 助手界面。
-
 - `frontend/src/views/ai-agent/AIAgent.vue`
   AI 助手聊天界面，支持模型选择、深度检索控制、流式响应处理、证据展示和本地会话状态。
-
 - `frontend/src/components/`
   共享组件和领域组件，包括导航、通用表格、热图、饼图、tRNA 结构视图、序列单元格和图表组件。
-
 - `frontend/src/services/`
   前端 REST 与 GraphQL API 客户端。
-
 - `frontend/src/stores/`
   Pinia store，用于维护页面状态、表格数据、筛选条件、分页、图表和下载状态。
-
 - `frontend/src/fornac/`
   RNA 二级结构可视化代码。
-
 - `frontend/src/assets/`
   静态图片和教程资源。
 
@@ -140,31 +122,22 @@ AI 助手后端实现位于 `backend/app/agent/`，前端聊天页面位于 `fro
 
 - `env.sh`
   定义项目本地环境变量。
-
 - `init_database.sh`
   创建 MySQL 数据库和用户，并导入本地数据库 dump。
-
 - `start_mysql.sh` / `stop_mysql.sh`
   启动和停止本地 MySQL 服务。
-
 - `start_redis.sh` / `stop_redis.sh`
   启动和停止本地 Redis 服务。
-
 - `start_backend.sh`
   启动 FastAPI 后端。
-
 - `start_frontend.sh`
   启动 Vite 前端开发服务器。
-
 - `start_ollama.sh` / `stop_ollama.sh`
   启动和停止 AI 与 embedding 工作流使用的本地 Ollama 服务。
-
 - `rebuild_rag_embeddings.sh`
   重建语义 RAG embedding 索引。
-
 - `build_blast_db.py`
   从 tModBase 序列数据构建 BLAST 数据库。
-
 - `stop_all.sh`
   停止由项目脚本管理的本地服务。
 
@@ -216,21 +189,3 @@ AI 助手：
 ```
 
 前端通过 `frontend/src/services/` 中的服务模块与这些 API 通信。
-
-## 版本控制说明
-
-本仓库有意排除以下内容：
-
-- conda 环境；
-- MySQL 运行数据；
-- Redis 运行数据；
-- 数据库 dump 文件；
-- 日志；
-- 前端构建产物；
-- `node_modules`；
-- Ollama 模型；
-- RAG 索引；
-- BLAST 索引；
-- 生成的结果文件。
-
-这些文件与具体环境相关，或可以重新生成，不应提交到源码版本控制中。

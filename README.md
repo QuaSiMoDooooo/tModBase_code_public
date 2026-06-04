@@ -1,4 +1,4 @@
-# tModBase
+# tModBase v2
 
 tModBase is a web-accessible database and analysis platform for tRNA modification studies. The project integrates curated tRNA modification datasets, reference tRNA annotations, modification enzymes, MODOMICS-derived site information, disease and variant associations, expression profiles, tsRNA-related records, and publication evidence. It provides both interactive database pages and a database-grounded AI assistant for natural-language exploration of tRNA modification data.
 
@@ -215,21 +215,3 @@ AI assistant:
 ```
 
 The frontend communicates with these APIs through service modules in `frontend/src/services/`.
-
-## Version-Control Notes
-
-The repository intentionally excludes:
-
-- conda environments;
-- MySQL runtime data;
-- Redis runtime data;
-- database dump files;
-- logs;
-- frontend build output;
-- `node_modules`;
-- Ollama models;
-- RAG indexes;
-- BLAST indexes;
-- generated result files.
-
-These files are environment-specific or reproducible and should not be committed to source control.
