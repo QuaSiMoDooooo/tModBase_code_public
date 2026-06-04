@@ -1,0 +1,22 @@
+[project]
+name = "tmodbase-fastapi-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aioredis>=2.0.1",
+    "aiodataloader>=0.4.3",
+    "asyncmy>=0.2.11",
+    "aiofiles>=25.1.0",
+    "fastapi>=0.135.2",
+    "greenlet>=3.3.2",
+    "matplotlib>=3.10.0",
+    "numpy>=2.0.0",
+    "pandas>=2.0.0",
+    "redis>=7.4.0",
+    "seaborn>=0.13.0",
+    "sqlalchemy>=2.0.48",
+    "strawberry-graphql[fastapi]>=0.312.0",
+    "uvicorn>=0.42.0",
+]

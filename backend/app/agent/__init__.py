@@ -1,0 +1,1 @@
+"""tModBase AI assistant package."""

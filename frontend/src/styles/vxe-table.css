@@ -1,0 +1,71 @@
+/* src/styles/vxe-table.css */
+
+.vxe-table--bio {
+
+    /* 针对排序图标组的微调 */
+  & .flex.flex-col.-space-y-3\.5 {
+    /* 增加图标的粗细，模仿老代码的实心感 */
+    & svg {
+      stroke-width: 3.5px; 
+    }
+  }
+
+    /* 针对排序图标组的极致淡化 */
+  & .opacity-20 {
+    /* 使用 0.15 的不透明度，只有鼠标移入时才会变清晰 */
+    opacity: 0.15 !important;
+  }
+
+  & svg {
+    /* 调细线条 (原本是 3.5px，降回 2.5px)，让它看起来更精致、不显眼 */
+    stroke-width: 2.5px; 
+  }
+  /* 解决问题 1：确保表头行有固定或最小高度，防止因为内容不同导致错位 */
+  /* 4. 确保表头高度足够放下两行大字体内容 */
+  & .vxe-header--row {
+    height: 70px !important; 
+  }
+
+    /* 1. 调大表头标题字体 (从 14px 升到 15px) */
+  & .text-\[14px\] {
+    font-size: 15px !important;
+    font-weight: 700;
+    line-height: 1.2 !important;
+  }
+
+  & .vxe-header--column {
+    padding: 0 8px !important;
+    vertical-align: top !important; /* 顶部对齐，让标题行对齐 */
+  }
+
+  /* 解决问题 1 & 2：字体与内容对比 */
+  & .vxe-cell {
+    /* 表头里的文字 */
+    padding: 2px 10px !important; 
+    line-height: 1.2 !important;
+  }
+
+  /* 确保表格内容字体稍微小一点，突出表头 */
+  & .vxe-body--column {
+    font-size: 13px !important;
+    color: hsl(var(--foreground));
+  }
+
+  /* 强制行高跟随内容：确保没内容时不占位 */
+  /* & .vxe-body--row {
+    height: auto !important; 
+  } */
+
+  /* 解决问题 2：Input 框在不同列宽下的表现 */
+  & .vxe-cell--title {
+    width: 100%;
+    overflow: visible; /* 允许我们的 flex 容器完全展开 */
+  }
+
+  
+
+  /* 边框美化 */
+  --vxe-table-header-background-color: hsl(var(--muted) / 0.3);
+  --vxe-table-border-color: hsl(var(--border) / 0.6);
+}
+

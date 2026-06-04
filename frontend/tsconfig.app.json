@@ -1,0 +1,27 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "types": ["vite/client"],
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "baseUrl": ".", // 必须设置
+    "paths": {
+      "@/*": ["./src/*"] // 映射 @ 到 src
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "src/**/*.d.ts", "env.d.ts", "vxe.d.ts"],
+  "exclude": [
+    "src/components/common/DataTableMaster-顺序执行版-没再高度封装.vue",
+    "src/components/TRNAStructureTable copy.vue",
+    "src/components/DatasetViewHeatmap-非hook版本.vue",
+    "src/components/ui/popover/Popover-不用了.vue",
+    "src/views/dataset/config-未升级带layout版本.ts"
+  ]
+}
